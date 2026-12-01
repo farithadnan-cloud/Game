@@ -259,23 +259,6 @@ class AppController {
                 textbookModal.classList.add('hidden');
             };
         }
-
-        // QR Code Mobile Modal
-        const qrBtn = document.getElementById('btn-qr-mobile');
-        const qrModal = document.getElementById('qr-modal');
-        const closeQrBtn = document.getElementById('btn-close-qr');
-
-        if (qrBtn && qrModal) {
-            qrBtn.onclick = () => {
-                sounds.playClick();
-                qrModal.classList.remove('hidden');
-            };
-
-            closeQrBtn.onclick = () => {
-                sounds.playClick();
-                qrModal.classList.add('hidden');
-            };
-        }
     }
 
     renderTrophies() {
