@@ -54,11 +54,11 @@ class BalloonPopArcadeGame {
 
         this.questionPool.sort(() => Math.random() - 0.5);
         this.qIndex = 0;
-        this.nextQuestion();
 
         this.renderShell();
         this.initCanvas();
         this.bindInput();
+        this.nextQuestion();
 
         if (this.animId) cancelAnimationFrame(this.animId);
         this.loop();
@@ -85,7 +85,7 @@ class BalloonPopArcadeGame {
             <div class="arcade-balloon-wrapper">
                 <!-- Arcade HUD -->
                 <div class="balloon-hud">
-                    <div class="hud-item hearts-box" id="b-hearts">❤️❤️❤️</div>
+                    <div class="hud-item hearts-box" id="b-hearts">❤️❤️❤️❤️❤️</div>
                     <div class="hud-item score-box">🏆 Skor: <span id="b-score">0</span></div>
                     <div class="hud-item combo-box" id="b-combo">⚡ Combo: x1</div>
                     <div class="hud-item coins-box">🪙 <span id="b-coins">0</span></div>
@@ -257,19 +257,19 @@ class BalloonPopArcadeGame {
         this.animId = requestAnimationFrame((t) => this.loop(t));
     }
 
-    update() {
+    update(dt = 1) {
         // Screen shake decay
-        if (this.shakeTimer > 0) this.shakeTimer--;
+        if (this.shakeTimer > 0) this.shakeTimer = Math.max(0, this.shakeTimer - dt);
 
         // Spawn Balloons
-        this.spawnTimer--;
+        this.spawnTimer -= dt;
         if (this.spawnTimer <= 0) {
             this.spawnBalloonBatch();
             this.spawnTimer = 110;
         }
 
         // Spawn Golden Balloon
-        this.goldenTimer--;
+        this.goldenTimer -= dt;
         if (this.goldenTimer <= 0) {
             this.goldenTimer = 240 + Math.random() * 120;
             this.balloons.push({
@@ -291,9 +291,9 @@ class BalloonPopArcadeGame {
             const b = this.balloons[i];
 
             if (b.isGolden) {
-                b.x += b.vx;
-                b.y += b.vy;
-                if (b.x > this.canvas.width + 40) {
+                b.x += b.vx * dt;
+                b.y += b.vy * dt;
+                if (b.x > (this.logicalW || 450) + 40) {
                     this.balloons.splice(i, 1);
                 }
                 continue;

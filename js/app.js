@@ -84,6 +84,15 @@ class AppController {
             case 'fpsshooter':
                 fpsLaserGame.start();
                 break;
+            case 'spacedefender':
+                spaceDefenderGame.start();
+                break;
+            case 'archery':
+                archeryArcadeGame.start();
+                break;
+            case 'brickbreaker':
+                brickBreakerGame.start();
+                break;
             case 'robloxobby':
                 robloxObbyGame.start();
                 break;
@@ -268,6 +277,9 @@ class AppController {
         const allPossibleTrophies = [
             { title: 'Juara Roblox Obby', icon: '🟥', desc: 'Melepasi pintu jawapan betul dan menamatkan menara Obby Roblox Noob' },
             { title: 'Penembak Laser Handal', icon: '🎯', desc: 'Membidik dan memusnahkan semua dron sasaran dengan tepat dalam 1st Person Shooter' },
+            { title: 'Kapten Angkasa Cilik', icon: '🚀', desc: 'Menembak jatuh semua meteor jawapan dalam Space Defender 1st-Person' },
+            { title: 'Pemanah Pintar', icon: '🏹', desc: 'Memanah tepat ke papan sasaran jawapan yang betul' },
+            { title: 'Pemecah Bata Pintar', icon: '🧱', desc: 'Melantunkan bola dan memecahkan semua bata jawapan betul' },
             { title: 'Juara Lumba Matematik', icon: '🏎️', desc: 'Menewaskan bot lumba dalam Math Racing' },
             { title: 'Bintang Pelari Cilik', icon: '🦘', desc: 'Berjaya menamatkan larian halangan dan melompat kotak jawapan' },
             { title: 'Raja Pecah Belon', icon: '🎈', desc: 'Mencapai skor tinggi dalam arked pecah belon pintar' },
