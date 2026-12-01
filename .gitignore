@@ -1,0 +1,10 @@
+# Abaikan fail PDF buku teks digital bersaiz besar (15GB+) supaya repo GitHub ringan dan pantas
+Buku Teks Digital/
+Buku Teks KAFA JAIS/
+*.pdf
+
+# System & Editor files
+.DS_Store
+Thumbs.db
+node_modules/
+.vscode/

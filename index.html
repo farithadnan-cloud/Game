@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Cuti Sekolah Tahap 1 - Edisi Buku Teks Digital</title>
+    <!-- Playful Kid-Friendly Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700;800&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- TOP NAVBAR -->
+    <header class="navbar-top">
+        <div class="nav-brand">
+            <div class="brand-logo">🎒</div>
+            <div class="brand-text">
+                <h1>Game Cuti Sekolah</h1>
+                <p>Tahap 1 (Tahun 1, 2 & 3) • Berpandukan Buku Teks</p>
+            </div>
+        </div>
+
+        <div class="nav-profile">
+            <!-- Profile Pill (Click to edit) -->
+            <div class="profile-pill" id="btn-edit-profile" title="Tukar Nama & Avatar">
+                <span class="player-avatar" id="user-avatar-display">🐱</span>
+                <div class="player-info">
+                    <span class="player-name" id="user-name-display">Juara Pintar</span>
+                    <span class="player-year-tag" id="user-year-display">Tahun 1, 2, 3</span>
+                </div>
+                <span>✏️</span>
+            </div>
+
+            <!-- Currency: Coins -->
+            <div class="currency-pill" title="Syiling Emas Anda">
+                <span>🪙</span>
+                <span id="user-coins-display">50</span>
+            </div>
+
+            <!-- Currency: Stars -->
+            <div class="currency-pill stars" title="Bintang Anda">
+                <span>⭐</span>
+                <span id="user-stars-display">10</span>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="nav-controls">
+                <button class="btn-icon-nav" id="btn-qr-mobile" title="Buka di Telefon">📱 Buka di Telefon</button>
+                <button class="btn-icon-nav" id="btn-view-trophies" title="Lihat Trofi & Pencapaian">🏆 Trofi</button>
+                <button class="btn-icon-nav" id="btn-info-buku" title="Rujukan Buku Teks">📖 Rujukan</button>
+                <button class="btn-icon-nav" id="btn-toggle-sound" title="Pasang/Tutup Bunyi">🔊 Bunyi: ON</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="app-container">
+
+        <!-- ================= SCREEN 1: MAIN MENU ================= -->
+        <section id="screen-main-menu">
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h2>Selamat Datang ke Cabaran Cuti Sekolah! 🌟</h2>
+                    <p>Uji minda sambil berseronok bersama aktiviti pembelajaran interaktif merangkumi 8 subjek utama berpandukan buku teks KSSR Semakan & KAFA JAIS.</p>
+                    <div class="hero-badge-tags">
+                        <span class="badge-tag">📚 Bahasa Melayu & BI</span>
+                        <span class="badge-tag">🔢 Matematik Pantas</span>
+                        <span class="badge-tag">🔬 Sains Eksplorasi</span>
+                        <span class="badge-tag">🕌 Pendidikan Islam / KAFA</span>
+                    </div>
+                </div>
+                <div class="hero-art">🚀</div>
+            </div>
+
+            <!-- ================= 100% ARCADE GAMES ZONE ================= -->
+            <div class="section-title-wrap" style="text-align: center; margin: 20px 0 24px 0;">
+                <h2 style="font-size: 1.8rem; font-weight: 800; color: #2d3436; margin-bottom: 6px;">
+                    🎮 ZON GAME ARKED AKSI CUTI SEKOLAH 🕹️
+                </h2>
+                <p style="font-size: 1rem; color: #636e72; max-width: 620px; margin: 0 auto;">
+                    Pilih mana-mana game arked interaktif di bawah. Kawal watak, bidik sasaran, dan berlumba secara langsung sambil mengasah kepintaran minda!
+                </p>
+            </div>
+
+            <div class="modes-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <!-- Arcade Game 0: Roblox Obby 1st Person Menara Jawapan -->
+                <div class="mode-card arcade-featured" data-mode="robloxobby" style="border: 3px solid #ff4757; background: linear-gradient(180deg, #ffffff, #fff2f2); box-shadow: 0 8px 24px rgba(255, 71, 87, 0.18);">
+                    <span class="mode-number-tag" style="background: #ff4757; color: white;">PANDANGAN 1ST PERSON 👀</span>
+                    <div class="mode-banner-icon" style="background: #ff4757; color: white; font-size: 2.8rem;">👀</div>
+                    <h3 class="mode-title" style="color: #c0392b; font-size: 1.35rem;">Roblox Obby (1st Person View)</h3>
+                    <p class="mode-desc">Pandangan mata pertama! Nampak tangan kuning Noob di hadapan anda. Maju ke depan melepasi laluan blok 3D dan terus berjalan masuk ke pintu jawapan betul!</p>
+                    <div class="btn-play-mode" style="background: #ff4757; color: white; font-size: 1rem; padding: 12px;">MAIN 1ST PERSON SEKARANG 🚪</div>
+                </div>
+
+                <!-- Arcade Game 1: 1st Person Shooter (FPS Blaster) -->
+                <div class="mode-card arcade-featured" data-mode="fpsshooter" style="border: 3px solid #00cec9; background: linear-gradient(180deg, #ffffff, #e6fffa);">
+                    <span class="mode-number-tag" style="background: #00cec9; color: white;">BARU & PALING POPULAR 🔥</span>
+                    <div class="mode-banner-icon" style="background: #00cec9; color: white; font-size: 2.8rem;">🎯</div>
+                    <h3 class="mode-title" style="color: #008f8a; font-size: 1.35rem;">FPS Laser Blaster (1st Person Shooter)</h3>
+                    <p class="mode-desc">Pegang pistol laser di tangan anda, bidik sasaran dron beranimasi di skrin, dan tembak dron jawapan yang betul sebelum ia terbang lari!</p>
+                    <div class="btn-play-mode" style="background: #00cec9; color: white; font-size: 1rem; padding: 12px;">BIDIK & TEMBAK SEKARANG 💥</div>
+                </div>
+
+                <!-- Arcade Game 2: Highway Racing -->
+                <div class="mode-card" data-mode="mathrace" style="border: 3px solid #ff7675; background: linear-gradient(180deg, #ffffff, #fff5f5);">
+                    <span class="mode-number-tag" style="background: #ff7675; color: white;">AKSI LAJU ⚡</span>
+                    <div class="mode-banner-icon" style="background: #ff7675; color: white; font-size: 2.8rem;">🏎️</div>
+                    <h3 class="mode-title" style="color: #d63031; font-size: 1.35rem;">Lumba Kereta Lebuhraya</h3>
+                    <p class="mode-desc">Pandu kereta formula di lebuhraya 3 lorong, gunakan Nitro Boost untuk memecut laju, dan langgar pintu gerbang jawapan yang tepat!</p>
+                    <div class="btn-play-mode" style="background: #ff7675; color: white; font-size: 1rem; padding: 12px;">PANDU & LUMBA 🏁</div>
+                </div>
+
+                <!-- Arcade Game 3: Super Jump Platformer -->
+                <div class="mode-card" data-mode="platformer" style="border: 3px solid #fdcb6e; background: linear-gradient(180deg, #ffffff, #fffdf2);">
+                    <span class="mode-number-tag" style="background: #f39c12; color: white;">ALA MARIO 🦘</span>
+                    <div class="mode-banner-icon" style="background: #fdcb6e; color: #d35400; font-size: 2.8rem;">🦘</div>
+                    <h3 class="mode-title" style="color: #d35400; font-size: 1.35rem;">Lompat Pintar Cilik (Super Jump)</h3>
+                    <p class="mode-desc">Lari merentasi bukit, lompat melepasi halangan batu & kayu (ada Double Jump!), serta hantuk kotak jawapan berbintang di udara!</p>
+                    <div class="btn-play-mode" style="background: #f39c12; color: white; font-size: 1rem; padding: 12px;">LOMPAT SEKARANG 🌟</div>
+                </div>
+
+                <!-- Arcade Game 4: Balloon Pop Mania -->
+                <div class="mode-card" data-mode="balloonpop" style="border: 3px solid #a29bfe; background: linear-gradient(180deg, #ffffff, #f7f6ff);">
+                    <span class="mode-number-tag" style="background: #6c5ce7; color: white;">SANTAI SATU JARI 🎈</span>
+                    <div class="mode-banner-icon" style="background: #a29bfe; color: white; font-size: 2.8rem;">🎈</div>
+                    <h3 class="mode-title" style="color: #6c5ce7; font-size: 1.35rem;">Pecah Belon Pintar (Balloon Pop)</h3>
+                    <p class="mode-desc">Belon terapung naik ke atas. Sentuh dan letupkan belon jawapan yang betul dengan bunyi POP yang sangat memuaskan!</p>
+                    <div class="btn-play-mode" style="background: #6c5ce7; color: white; font-size: 1rem; padding: 12px;">PECAHKAN BELON 💥</div>
+                </div>
+
+                <!-- Arcade Game 5: Basket Catch Drop -->
+                <div class="mode-card" data-mode="catchdrop" style="border: 3px solid #55efc4; background: linear-gradient(180deg, #ffffff, #f0fffb);">
+                    <span class="mode-number-tag" style="background: #00b894; color: white;">SAMBUT BUAH 🧺</span>
+                    <div class="mode-banner-icon" style="background: #55efc4; color: #007965; font-size: 2.8rem;">🧺</div>
+                    <h3 class="mode-title" style="color: #007965; font-size: 1.35rem;">Tangkap Bintang & Jawapan</h3>
+                    <p class="mode-desc">Seret bakul ke kiri dan kanan untuk menyambut jawapan betul dan koin emas yang jatuh, serta elakkan daripada terkena bom!</p>
+                    <div class="btn-play-mode" style="background: #00b894; color: white; font-size: 1rem; padding: 12px;">SAMBUT JAWAPAN 🍎</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 2: GAME PLAY CONTAINER ================= -->
+        <section id="screen-game-play" class="hidden">
+            <div class="game-play-header">
+                <button class="btn-back" id="btn-back-menu">⬅️ Kembali Ke Menu Utama</button>
+            </div>
+
+            <!-- Dynamic game canvas/container injected here -->
+            <div id="game-play-area"></div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <p>🎒 <strong>Game Cuti Sekolah Tahap 1</strong> • Disediakan berpandukan sukatan Buku Teks Digital & KAFA JAIS • Siap sedia untuk PC, Netlify & GitHub Pages</p>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Profile Edit Modal -->
+    <div id="profile-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Profil Murid Cilik</h3>
+                <button class="btn-close-modal" id="btn-close-profile">✖</button>
+            </div>
+            <div class="form-group">
+                <label for="input-player-name">Nama Panggilan / Nama Murid:</label>
+                <input type="text" id="input-player-name" class="form-control" maxlength="15" value="Juara Pintar">
+            </div>
+            <div class="form-group">
+                <label for="select-player-year">Pilihan Darjah / Tahun Persekolahan:</label>
+                <select id="select-player-year" class="form-control">
+                    <option value="Semua">Semua Tahap 1 (Campuran)</option>
+                    <option value="Tahun 1">Tahun 1</option>
+                    <option value="Tahun 2">Tahun 2</option>
+                    <option value="Tahun 3">Tahun 3</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Pilih Avatar Kesukaan:</label>
+                <div class="avatar-grid">
+                    <button class="avatar-choice selected">🐱</button>
+                    <button class="avatar-choice">🦁</button>
+                    <button class="avatar-choice">🐼</button>
+                    <button class="avatar-choice">🦄</button>
+                    <button class="avatar-choice">🚀</button>
+                    <button class="avatar-choice">🤖</button>
+                    <button class="avatar-choice">🏎️</button>
+                    <button class="avatar-choice">🎓</button>
+                </div>
+            </div>
+            <button class="btn-primary w-100 mt-2" id="btn-save-profile" style="width:100%;">Simpan Profil ✅</button>
+        </div>
+    </div>
+
+    <!-- Trophies Modal -->
+    <div id="trophy-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Koleksi Trofi & Lencana 🏆</h3>
+                <button class="btn-close-modal" id="btn-close-trophy">✖</button>
+            </div>
+            <div class="trophies-list" id="trophies-list">
+                <!-- Dynamically generated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Textbook Reference Info Modal -->
+    <div id="textbook-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Rujukan Sukatan Buku Teks Digital 📖</h3>
+                <button class="btn-close-modal" id="btn-close-textbook">✖</button>
+            </div>
+            <div class="textbook-badge-list">
+                <div class="tb-item">
+                    <h4>📘 Bahasa Melayu (SK & SJK)</h4>
+                    <p>Kata nama, kata kerja, kata ganti nama, penjodoh bilangan, simpulan bahasa asas, ejaan suku kata.</p>
+                </div>
+                <div class="tb-item">
+                    <h4>📗 English (SK & SJK)</h4>
+                    <p>Phonics, animal names, sight words, simple adjectives, opposites, plural nouns, vocabulary.</p>
+                </div>
+                <div class="tb-item">
+                    <h4>🔢 Matematik (Jilid 1 & 2 / DLP)</h4>
+                    <p>Nombor bulat hingga 1000, operasi tambah, tolak, sifir darab (2-10), bahagi, wang RM dan sen, masa & pecahan.</p>
+                </div>
+                <div class="tb-item">
+                    <h4>🔬 Sains (KSSR Semakan)</h4>
+                    <p>5 deria tubuh badan, pembiakan & pemakanan haiwan (herbivor/karnivor/omnivor), tumbuhan hijau, magnet, cahaya & bayang-bayang.</p>
+                </div>
+                <div class="tb-item">
+                    <h4>🕌 Pendidikan Islam & KAFA JAIS</h4>
+                    <p>Rukun Islam, Rukun Iman, tertib wuduk, bilangan rakat solat 5 waktu, adab harian, sirah kelahiran Nabi Muhammad SAW.</p>
+                </div>
+                <div class="tb-item">
+                    <h4>🎨 Kesenian, Muzik & Digital</h4>
+                    <p>Warna asas primer & sekunder, corak rupa, tempo muzik, perkakasan asas komputer (tetikus, monitor) dan keselamatan kata laluan.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Mobile Modal -->
+    <div id="qr-modal" class="modal-overlay hidden">
+        <div class="modal-card" style="text-align: center;">
+            <div class="modal-header">
+                <h3>📱 Buka di Telefon Pintar (Rangkaian Dalaman / Wi-Fi)</h3>
+                <button class="btn-close-modal" id="btn-close-qr">✖</button>
+            </div>
+            <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 16px;">
+                Pastikan telefon anda berada di dalam <strong>Wi-Fi yang sama</strong>.
+            </p>
+            <div style="background: #ffffff; padding: 12px; border-radius: 16px; display: inline-block; box-shadow: 0 4px 14px rgba(0,0,0,0.08); margin-bottom: 14px;">
+                <img id="qr-code-img" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=http://192.168.100.136:8080" alt="QR Code" style="width: 220px; height: 220px; display: block; border-radius: 8px;">
+            </div>
+            <p style="font-size: 0.9rem; font-weight: 700; margin-bottom: 8px;">Taip alamat IP dalaman ini di pelayar web telefon anda:</p>
+            <div style="background: #eef2ff; border: 2px dashed #6366f1; border-radius: 12px; padding: 12px; font-size: 1.35rem; font-weight: 800; color: #4338ca; user-select: all; margin-bottom: 14px;">
+                http://192.168.100.136:8080
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LIBRARIES & MODULES -->
+    <script src="js/audio.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/gfx.js"></script>
+    <script src="js/games/robloxobby.js"></script>
+    <script src="js/games/fpsshooter.js"></script>
+    <script src="js/games/quiz.js"></script>
+    <script src="js/games/memory.js"></script>
+    <script src="js/games/wordhunter.js"></script>
+    <script src="js/games/mathrace.js"></script>
+    <script src="js/games/platformer.js"></script>
+    <script src="js/games/balloonpop.js"></script>
+    <script src="js/games/catchdrop.js"></script>
+    <script src="js/games/sciencedetective.js"></script>
+    <script src="js/games/luckyspin.js"></script>
+    <script src="js/games/treasurehunt.js"></script>
+    <script src="js/games/escaperoom.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
