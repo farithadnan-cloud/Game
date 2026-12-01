@@ -65,7 +65,9 @@ class BalloonPopArcadeGame {
     }
 
     nextQuestion() {
-        this.currentQuestion = this.questionPool[this.qIndex % this.questionPool.length];
+        this.currentQuestion = typeof ArcadeQuestionManager !== 'undefined'
+            ? ArcadeQuestionManager.next(3)
+            : this.questionPool[this.qIndex % this.questionPool.length];
         this.qIndex++;
 
         const qTextEl = document.getElementById('balloon-q-text');

@@ -283,7 +283,9 @@ class SuperJumpPlatformerGame {
         // 1. Spawning Question Mystery Blocks
         this.questionCooldown--;
         if (this.questionCooldown <= 0 && this.mysteryBlocks.length === 0) {
-            const qData = this.questions[this.currentQIndex % this.questions.length];
+            const qData = typeof ArcadeQuestionManager !== 'undefined'
+                ? ArcadeQuestionManager.next(2)
+                : this.questions[this.currentQIndex % this.questions.length];
             this.currentQIndex++;
 
             const banner = document.getElementById('jump-q-banner');

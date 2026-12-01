@@ -271,7 +271,9 @@ class RobloxObbyGame {
 
         this.isTransitioning = false;
         this.currentStage = stageNum;
-        this.currentQ = this.qList[(stageNum - 1) % this.qList.length];
+        this.currentQ = typeof ArcadeQuestionManager !== 'undefined'
+            ? ArcadeQuestionManager.nextDoors()
+            : this.qList[(stageNum - 1) % this.qList.length];
 
         // Update UI
         const badge = document.getElementById('rbx-stage-badge');

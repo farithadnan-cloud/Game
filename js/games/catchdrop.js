@@ -58,18 +58,20 @@ class BasketCatchArcadeGame {
 
         this.questionPool.sort(() => Math.random() - 0.5);
         this.qIndex = 0;
-        this.nextQuestion();
 
         this.renderShell();
         this.initCanvas();
         this.bindInput();
+        this.nextQuestion();
 
         if (this.animId) cancelAnimationFrame(this.animId);
         this.loop();
     }
 
     nextQuestion() {
-        this.currentQuestion = this.questionPool[this.qIndex % this.questionPool.length];
+        this.currentQuestion = typeof ArcadeQuestionManager !== 'undefined'
+            ? ArcadeQuestionManager.next(3)
+            : this.questionPool[this.qIndex % this.questionPool.length];
         this.qIndex++;
 
         const qTextEl = document.getElementById('catch-q-text');

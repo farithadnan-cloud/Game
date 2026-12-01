@@ -74,7 +74,9 @@ class FPSLaserBlasterGame {
     }
 
     nextQuestion() {
-        this.currentQuestion = this.questionPool[this.qIndex % this.questionPool.length];
+        this.currentQuestion = typeof ArcadeQuestionManager !== 'undefined'
+            ? ArcadeQuestionManager.next(2)
+            : this.questionPool[this.qIndex % this.questionPool.length];
         this.qIndex++;
 
         const qTextEl = document.getElementById('fps-q-text');

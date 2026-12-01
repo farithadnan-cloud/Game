@@ -138,7 +138,9 @@ class BrickBreakerGame {
     }
 
     nextQuestion() {
-        this.currentQ = this.questionPool[this.qIndex % this.questionPool.length];
+        this.currentQ = typeof ArcadeQuestionManager !== 'undefined'
+            ? ArcadeQuestionManager.next(2)
+            : this.questionPool[this.qIndex % this.questionPool.length];
         this.qIndex++;
 
         const qEl = document.getElementById('bb-q-text');

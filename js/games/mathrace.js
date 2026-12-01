@@ -348,7 +348,9 @@ class ArcadeMathRaceGame {
         // Question Gate Spawner
         this.gateCooldown--;
         if (this.gateCooldown <= 0 && !this.questionGate) {
-            const qData = this.questions[this.currentQIndex % this.questions.length];
+            const qData = typeof ArcadeQuestionManager !== 'undefined'
+                ? ArcadeQuestionManager.next(2)
+                : this.questions[this.currentQIndex % this.questions.length];
             this.currentQIndex++;
             this.questionGate = {
                 question: qData.q,

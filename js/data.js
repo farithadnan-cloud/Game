@@ -600,3 +600,156 @@ const ESCAPE_ROOM_DATA = {
         }
     ]
 };
+
+// ============================================================================
+// 9. BANK SOALAN ARKED BERCAMPUR TANPA ULANGAN (KHAS TAHAP 1 / DARJAH 3)
+// Merangkumi Matematik, Bahasa Melayu, English, Sains, Islam/KAFA & Dunia
+// ============================================================================
+const ARCADE_QUESTION_BANK = [
+    // MATEMATIK DARJAH 3
+    { sub: 'Matematik', q: 'Kira: 12 + 8 = ?', correct: '20', wrong: ['18', '22', '19'] },
+    { sub: 'Matematik', q: 'Kira: 25 + 15 = ?', correct: '40', wrong: ['35', '45', '30'] },
+    { sub: 'Matematik', q: 'Kira baki: 30 - 12 = ?', correct: '18', wrong: ['16', '20', '17'] },
+    { sub: 'Matematik', q: 'Kira baki: 50 - 25 = ?', correct: '25', wrong: ['20', '30', '15'] },
+    { sub: 'Matematik', q: 'Sifir: 3 x 4 = ?', correct: '12', wrong: ['9', '15', '16'] },
+    { sub: 'Matematik', q: 'Sifir: 5 x 5 = ?', correct: '25', wrong: ['20', '30', '15'] },
+    { sub: 'Matematik', q: 'Sifir: 4 x 4 = ?', correct: '16', wrong: ['12', '20', '14'] },
+    { sub: 'Matematik', q: 'Sifir: 6 x 2 = ?', correct: '12', wrong: ['10', '14', '8'] },
+    { sub: 'Matematik', q: 'Sifir: 7 x 2 = ?', correct: '14', wrong: ['12', '16', '18'] },
+    { sub: 'Matematik', q: 'Bahagi: 18 ÷ 2 = ?', correct: '9', wrong: ['8', '7', '6'] },
+    { sub: 'Matematik', q: 'Bahagi: 20 ÷ 5 = ?', correct: '4', wrong: ['5', '3', '6'] },
+    { sub: 'Matematik', q: 'Bilangan sisi segi tiga:', correct: '3', wrong: ['4', '5', '6'] },
+    { sub: 'Matematik', q: 'Bilangan sisi segi empat:', correct: '4', wrong: ['3', '5', '6'] },
+    { sub: 'Matematik', q: '1 jam ada berapa minit?', correct: '60', wrong: ['30', '50', '100'] },
+    { sub: 'Matematik', q: 'RM5 + RM5 = ?', correct: 'RM10', wrong: ['RM8', 'RM15', 'RM12'] },
+    { sub: 'Matematik', q: 'Nombor GENAP di bawah:', correct: '14', wrong: ['13', '15', '17'] },
+    { sub: 'Matematik', q: 'Nombor GANJIL di bawah:', correct: '11', wrong: ['10', '12', '14'] },
+
+    // BAHASA MELAYU
+    { sub: 'Bahasa Melayu', q: 'Lawan bagi perkataan "BESAR":', correct: 'Kecil', wrong: ['Tinggi', 'Panjang', 'Luas'] },
+    { sub: 'Bahasa Melayu', q: 'Lawan bagi perkataan "TINGGI":', correct: 'Rendah', wrong: ['Besar', 'Jauh', 'Laju'] },
+    { sub: 'Bahasa Melayu', q: 'Lawan bagi perkataan "SEJUK":', correct: 'Panas', wrong: ['Basah', 'Kering', 'Manis'] },
+    { sub: 'Bahasa Melayu', q: 'Lawan bagi perkataan "LAJU":', correct: 'Perlahan', wrong: ['Cepat', 'Tinggi', 'Kuat'] },
+    { sub: 'Bahasa Melayu', q: 'Pilih KATA KERJA:', correct: 'Berlari', wrong: ['Meja', 'Kerusi', 'Biru'] },
+    { sub: 'Bahasa Melayu', q: 'Pilih KATA SIFAT:', correct: 'Cantik', wrong: ['Makan', 'Buku', 'Pintu'] },
+    { sub: 'Bahasa Melayu', q: 'Pilih KATA NAMA AM:', correct: 'Sekolah', wrong: ['Ali', 'Tidur', 'Sihat'] },
+    { sub: 'Bahasa Melayu', q: 'Penjodoh bilangan untuk pisang:', correct: 'Sikat', wrong: ['Biji', 'Utas', 'Keping'] },
+    { sub: 'Bahasa Melayu', q: 'Penjodoh bilangan untuk buku:', correct: 'Buah', wrong: ['Batang', 'Helai', 'Ekor'] },
+    { sub: 'Bahasa Melayu', q: 'Penjodoh bilangan untuk kucing:', correct: 'Ekor', wrong: ['Biji', 'Buah', 'Kaki'] },
+    { sub: 'Bahasa Melayu', q: '"Ulat buku" bermaksud rajin:', correct: 'Membaca', wrong: ['Tidur', 'Makan', 'Main'] },
+    { sub: 'Bahasa Melayu', q: '"Ringan tulang" bermaksud:', correct: 'Rajin', wrong: ['Malas', 'Pendek', 'Kurus'] },
+
+    // ENGLISH YEAR 3
+    { sub: 'English', q: 'Opposite of "HOT":', correct: 'Cold', wrong: ['Warm', 'Big', 'Fast'] },
+    { sub: 'English', q: 'Opposite of "BIG":', correct: 'Small', wrong: ['Tall', 'Long', 'Fast'] },
+    { sub: 'English', q: 'Opposite of "HAPPY":', correct: 'Sad', wrong: ['Glad', 'Good', 'Nice'] },
+    { sub: 'English', q: 'Opposite of "DAY":', correct: 'Night', wrong: ['Sun', 'Moon', 'Star'] },
+    { sub: 'English', q: 'English for "KUCING":', correct: 'Cat', wrong: ['Dog', 'Bird', 'Fish'] },
+    { sub: 'English', q: 'English for "BUKU":', correct: 'Book', wrong: ['Pen', 'Bag', 'Desk'] },
+    { sub: 'English', q: 'English for "MERAH":', correct: 'Red', wrong: ['Blue', 'Green', 'Pink'] },
+    { sub: 'English', q: 'English for "MATAHARI":', correct: 'Sun', wrong: ['Moon', 'Star', 'Sky'] },
+    { sub: 'English', q: 'English for "EPAL":', correct: 'Apple', wrong: ['Orange', 'Banana', 'Grape'] },
+    { sub: 'English', q: 'How many legs does a cat have?', correct: '4', wrong: ['2', '6', '8'] },
+
+    // SAINS TAHAP 1
+    { sub: 'Sains', q: 'Organ untuk MELIHAT:', correct: 'Mata', wrong: ['Hidung', 'Telinga', 'Mulut'] },
+    { sub: 'Sains', q: 'Organ untuk MENDENGAR:', correct: 'Telinga', wrong: ['Mata', 'Hidung', 'Lidah'] },
+    { sub: 'Sains', q: 'Organ untuk MENGHIDU bau:', correct: 'Hidung', wrong: ['Mata', 'Mulut', 'Tangan'] },
+    { sub: 'Sains', q: 'Organ untuk MERASA makanan:', correct: 'Lidah', wrong: ['Telinga', 'Hidung', 'Mata'] },
+    { sub: 'Sains', q: 'Bahagian pokok di dalam tanah:', correct: 'Akar', wrong: ['Daun', 'Bunga', 'Buah'] },
+    { sub: 'Sains', q: 'Haiwan yang makan daging sahaja:', correct: 'Singa', wrong: ['Lembu', 'Kambing', 'Arnab'] },
+    { sub: 'Sains', q: 'Haiwan yang makan tumbuhan:', correct: 'Lembu', wrong: ['Harimau', 'Singa', 'Buaya'] },
+    { sub: 'Sains', q: 'Haiwan yang BERTELUR:', correct: 'Penyu', wrong: ['Kucing', 'Kambing', 'Kuda'] },
+    { sub: 'Sains', q: 'Haiwan yang BERANAK:', correct: 'Kucing', wrong: ['Ayam', 'Itik', 'Penyu'] },
+    { sub: 'Sains', q: 'Benda yang ditarik MAGNET:', correct: 'Paku Besi', wrong: ['Kayu', 'Plastik', 'Getah'] },
+    { sub: 'Sains', q: 'Sumber cahaya semula jadi:', correct: 'Matahari', wrong: ['Batu', 'Kayu', 'Kertas'] },
+
+    // PENDIDIKAN ISLAM & KAFA
+    { sub: 'Pendidikan Islam', q: 'Bilangan Rukun Islam:', correct: '5', wrong: ['4', '6', '7'] },
+    { sub: 'Pendidikan Islam', q: 'Bilangan Rukun Iman:', correct: '6', wrong: ['5', '4', '7'] },
+    { sub: 'Pendidikan Islam', q: 'Rukun Islam yang ke-2:', correct: 'Solat', wrong: ['Puasa', 'Zakat', 'Haji'] },
+    { sub: 'Pendidikan Islam', q: 'Solat fardu sehari semalam:', correct: '5 Waktu', wrong: ['3 Waktu', '4 Waktu', '6 Waktu'] },
+    { sub: 'Pendidikan Islam', q: 'Bilangan rakaat solat Subuh:', correct: '2 Rakaat', wrong: ['3 Rakaat', '4 Rakaat', '1 Rakaat'] },
+    { sub: 'Pendidikan Islam', q: 'Bilangan rakaat solat Maghrib:', correct: '3 Rakaat', wrong: ['2 Rakaat', '4 Rakaat', '5 Rakaat'] },
+    { sub: 'Pendidikan Islam', q: 'Bulan umat Islam berpuasa:', correct: 'Ramadan', wrong: ['Syawal', 'Muharam', 'Rejab'] },
+    { sub: 'Pendidikan Islam', q: 'Kitab suci umat Islam:', correct: 'Al-Quran', wrong: ['Taurat', 'Injil', 'Zabur'] },
+
+    // DUNIA, SEJARAH & KREATIVITI
+    { sub: 'Dunia & Malaysia', q: 'Ibu negara Malaysia:', correct: 'Kuala Lumpur', wrong: ['Melaka', 'Ipoh', 'Kuching'] },
+    { sub: 'Dunia & Malaysia', q: 'Bunga kebangsaan Malaysia:', correct: 'Bunga Raya', wrong: ['Mawar', 'Melur', 'Orkid'] },
+    { sub: 'Dunia & Malaysia', q: 'Warna utama bendera Malaysia:', correct: '4 Warna', wrong: ['3 Warna', '5 Warna', '2 Warna'] },
+    { sub: 'Dunia & Malaysia', q: 'Planet tempat tinggal kita:', correct: 'Bumi', wrong: ['Marikh', 'Utarid', 'Zuhal'] },
+    { sub: 'Dunia & Malaysia', q: 'Hari dalam satu minggu:', correct: '7 Hari', wrong: ['5 Hari', '6 Hari', '8 Hari'] },
+    { sub: 'Kreativiti', q: 'Warna ASAS (Primer):', correct: 'Merah', wrong: ['Hijau', 'Ungu', 'Jingga'] },
+    { sub: 'Digital', q: 'Alat untuk menggerakkan kursor:', correct: 'Tetikus', wrong: ['Skrin', 'Pencetak', 'Pembesar Suara'] }
+];
+
+const ArcadeQuestionManager = {
+    _deck: [],
+
+    _refillDeck() {
+        const indices = ARCADE_QUESTION_BANK.map((_, i) => i);
+        // Fisher-Yates shuffle supaya benar-benar bercampur semua subjek
+        for (let i = indices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        this._deck = indices;
+    },
+
+    _drawRaw() {
+        if (this._deck.length === 0) {
+            this._refillDeck();
+        }
+        const idx = this._deck.pop();
+        return ARCADE_QUESTION_BANK[idx];
+    },
+
+    /**
+     * Ambil 1 soalan unik bercampur subjek tanpa ulangan.
+     * wrongCount: bilangan jawapan salah yang diperlukan (cth: 2 atau 3)
+     */
+    next(wrongCount = 2) {
+        const item = this._drawRaw();
+        const shuffledWrong = [...item.wrong].sort(() => Math.random() - 0.5).slice(0, wrongCount);
+        const options = [item.correct, ...shuffledWrong].sort(() => Math.random() - 0.5);
+        const ans = options.indexOf(item.correct);
+
+        return {
+            sub: item.sub,
+            q: item.q,
+            correct: item.correct,
+            wrong: shuffledWrong,
+            options,
+            ans
+        };
+    },
+
+    /**
+     * Format khas 2 pintu untuk Roblox Obby
+     */
+    nextDoors() {
+        const item = this.next(1);
+        const colors = ['#2ecc71', '#3498db', '#f39c12', '#9b59b6', '#00cec9', '#e74c3c'];
+        const c1 = colors[Math.floor(Math.random() * colors.length)];
+        let c2 = colors[Math.floor(Math.random() * colors.length)];
+        if (c2 === c1) c2 = '#e74c3c';
+
+        const correctFirst = Math.random() > 0.5;
+        const doors = correctFirst
+            ? [
+                { label: 'A', text: item.correct, correct: true, color: c1 },
+                { label: 'B', text: item.wrong[0], correct: false, color: c2 }
+            ]
+            : [
+                { label: 'A', text: item.wrong[0], correct: false, color: c1 },
+                { label: 'B', text: item.correct, correct: true, color: c2 }
+            ];
+
+        return {
+            sub: item.sub,
+            q: item.q,
+            doors
+        };
+    }
+};
