@@ -629,7 +629,7 @@ class RobloxObbyGame {
         }
 
         // Movement & Controls
-        const moveSpeed = 5.0 * dt;
+        const moveSpeed = 3.2 * dt;
         let isMoving = false;
         let targetTilt = 0;
 

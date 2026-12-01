@@ -9,8 +9,8 @@ class FPSLaserBlasterGame {
         this.score = 0;
         this.combo = 1;
         this.coins = 0;
-        this.lives = 5; // 5 Hearts for extra chances!
-        this.targetScore = 500; // Easy goal to win fast
+        this.lives = 7; // 7 Hearts for Darjah 3!
+        this.targetScore = 400; // Easy goal to win fast
 
         // Gun & Crosshair
         this.crosshair = { x: 225, y: 250 };
@@ -52,7 +52,7 @@ class FPSLaserBlasterGame {
         this.score = 0;
         this.combo = 1;
         this.coins = 0;
-        this.lives = 5;
+        this.lives = 7;
         this.targets = [];
         this.lasers = [];
         this.particles = [];

@@ -9,16 +9,16 @@ class BasketCatchArcadeGame {
         this.score = 0;
         this.combo = 1;
         this.coins = 0;
-        this.lives = 5;
-        this.targetScore = 500;
+        this.lives = 7;
+        this.targetScore = 400;
 
         // Basket Player
         this.basket = {
-            x: 200,
+            x: 180,
             y: 0,
-            w: 120,
-            h: 38,
-            targetX: 200
+            w: 145,
+            h: 40,
+            targetX: 180
         };
 
         this.items = [];
@@ -49,7 +49,7 @@ class BasketCatchArcadeGame {
         this.score = 0;
         this.combo = 1;
         this.coins = 0;
-        this.lives = 5;
+        this.lives = 7;
         this.items = [];
         this.particles = [];
         this.floatingTexts = [];
@@ -205,11 +205,11 @@ class BasketCatchArcadeGame {
         this.basket.scaleX = typeof GFX !== 'undefined' ? GFX.lerp(this.basket.scaleX || 1, 1, 0.2 * dt) : 1;
         this.basket.scaleY = typeof GFX !== 'undefined' ? GFX.lerp(this.basket.scaleY || 1, 1, 0.2 * dt) : 1;
 
-        // Spawn falling items
+        // Spawn falling items (lebih perlahan & mudah)
         this.spawnTimer -= dt;
         if (this.spawnTimer <= 0) {
             this.spawnFallingItem();
-            this.spawnTimer = 65;
+            this.spawnTimer = 95;
         }
 
         // Move and catch items
@@ -301,8 +301,8 @@ class BasketCatchArcadeGame {
         this.items.push({
             x: 40 + Math.random() * ((this.logicalW || 450) - 80),
             y: -30,
-            radius: 26,
-            vy: 1.8 + Math.random() * 0.8,
+            radius: 28,
+            vy: 1.1 + Math.random() * 0.45,
             rot: 0,
             type: 'answer',
             text,

@@ -9,8 +9,8 @@ class BalloonPopArcadeGame {
         this.score = 0;
         this.combo = 1;
         this.coins = 0;
-        this.lives = 5;
-        this.targetScore = 500;
+        this.lives = 7;
+        this.targetScore = 400;
 
         this.balloons = [];
         this.particles = [];
@@ -44,7 +44,7 @@ class BalloonPopArcadeGame {
         this.score = 0;
         this.combo = 1;
         this.coins = 0;
-        this.lives = 5;
+        this.lives = 7;
         this.balloons = [];
         this.particles = [];
         this.floatingTexts = [];
@@ -265,7 +265,7 @@ class BalloonPopArcadeGame {
         this.spawnTimer -= dt;
         if (this.spawnTimer <= 0) {
             this.spawnBalloonBatch();
-            this.spawnTimer = 110;
+            this.spawnTimer = 140;
         }
 
         // Spawn Golden Balloon
@@ -352,8 +352,8 @@ class BalloonPopArcadeGame {
             this.balloons.push({
                 x,
                 y: (this.logicalH || 600) + 40 + k * 45,
-                radius: 46,
-                vy: 0.9 + Math.random() * 0.5,
+                radius: 52,
+                vy: 0.55 + Math.random() * 0.3,
                 wobble: Math.random() * Math.PI * 2,
                 color: isCorrect ? '#2ed573' : this.colors[Math.floor(Math.random() * this.colors.length)],
                 text: textChoice,

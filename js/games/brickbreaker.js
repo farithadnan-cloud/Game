@@ -14,11 +14,11 @@ class BrickBreakerGame {
 
         this.score = 0;
         this.coins = 0;
-        this.lives = 5;
-        this.targetScore = 500;
+        this.lives = 7;
+        this.targetScore = 400;
 
-        this.paddle = { x: 160, y: 505, w: 130, h: 20, targetX: 160, scaleX: 1, scaleY: 1 };
-        this.ball = { x: 225, y: 470, vx: 3.6, vy: -4.4, r: 12 };
+        this.paddle = { x: 138, y: 505, w: 175, h: 22, targetX: 138, scaleX: 1, scaleY: 1 };
+        this.ball = { x: 225, y: 470, vx: 2.2, vy: -2.8, r: 13 };
         this.bricks = [];
         this.particles = [];
         this.popTexts = [];
@@ -42,7 +42,7 @@ class BrickBreakerGame {
         this.isRunning = true;
         this.score = 0;
         this.coins = 0;
-        this.lives = 5;
+        this.lives = 7;
         this.particles = [];
         this.popTexts = [];
         this.shakeTimer = 0;
@@ -107,8 +107,8 @@ class BrickBreakerGame {
     resetBall() {
         this.ball.x = this.paddle.x + this.paddle.w / 2;
         this.ball.y = this.paddle.y - 22;
-        this.ball.vx = (Math.random() > 0.5 ? 1 : -1) * 3.4;
-        this.ball.vy = -4.5;
+        this.ball.vx = (Math.random() > 0.5 ? 1 : -1) * 2.2;
+        this.ball.vy = -2.9;
     }
 
     bindInput() {
@@ -208,7 +208,7 @@ class BrickBreakerGame {
             this.ball.x <= this.paddle.x + this.paddle.w + 6
         ) {
             const hitRatio = (this.ball.x - (this.paddle.x + this.paddle.w / 2)) / (this.paddle.w / 2);
-            this.ball.vx = hitRatio * 5.0;
+            this.ball.vx = hitRatio * 3.0;
             this.ball.vy = -Math.abs(this.ball.vy);
             this.ball.y = this.paddle.y - this.ball.r;
             this.paddle.scaleX = 1.15;

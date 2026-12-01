@@ -11,15 +11,15 @@ class ArcadeMathRaceGame {
         this.playerX = 0;
         this.targetX = 0;
         this.playerY = 0;
-        this.speed = 4.5;
-        this.baseSpeed = 4.5;
-        this.maxSpeed = 7.5;
+        this.speed = 2.6;
+        this.baseSpeed = 2.6;
+        this.maxSpeed = 4.5;
         this.nitroTimer = 0;
-        this.lives = 5;
+        this.lives = 7;
         this.score = 0;
         this.coins = 0;
         this.distance = 0;
-        this.targetDistance = 600; // Finish line reachable faster
+        this.targetDistance = 420; // Senang & cepat tamat untuk Darjah 3
 
         // Road & World
         this.roadOffset = 0;
@@ -51,7 +51,7 @@ class ArcadeMathRaceGame {
             { q: 'Warna bendera Malaysia:', options: ['4', '3', '5'], ans: 0 }
         ];
 
-        this.gateCooldown = 150; // frames before next gate
+        this.gateCooldown = 200; // Lebih banyak masa baca soalan
         this.currentQIndex = 0;
 
         // Key states
@@ -62,7 +62,7 @@ class ArcadeMathRaceGame {
 
     start() {
         this.isRunning = true;
-        this.lives = 5;
+        this.lives = 7;
         this.score = 0;
         this.coins = 0;
         this.distance = 0;

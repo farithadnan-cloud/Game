@@ -24,15 +24,15 @@ class SuperJumpPlatformerGame {
 
         // World & Camera
         this.groundY = 0;
-        this.worldSpeed = 3.2;
-        this.baseSpeed = 3.2;
-        this.maxSpeed = 6.0;
+        this.worldSpeed = 2.1;
+        this.baseSpeed = 2.1;
+        this.maxSpeed = 3.8;
         this.boostTimer = 0;
         this.distance = 0;
-        this.targetDistance = 500;
+        this.targetDistance = 360;
         this.score = 0;
         this.coins = 0;
-        this.lives = 5;
+        this.lives = 7;
         this.shakeTimer = 0;
 
         // Environment

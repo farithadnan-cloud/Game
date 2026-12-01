@@ -14,8 +14,8 @@ class ArcheryArcadeGame {
 
         this.score = 0;
         this.coins = 0;
-        this.lives = 5;
-        this.targetScore = 500;
+        this.lives = 7;
+        this.targetScore = 400;
 
         this.bow = { x: 230, y: 495, angle: 0, pull: 0 };
         this.smoothAngle = 0;
@@ -45,7 +45,7 @@ class ArcheryArcadeGame {
         this.isRunning = true;
         this.score = 0;
         this.coins = 0;
-        this.lives = 5;
+        this.lives = 7;
         this.arrows = [];
         this.targets = [];
         this.particles = [];
@@ -154,7 +154,7 @@ class ArcheryArcadeGame {
         this.bow.pull = 1;
         sounds.playJump();
 
-        const speed = 18;
+        const speed = 26;
         this.arrows.push({
             x: this.bow.x,
             y: this.bow.y - 10,
@@ -182,8 +182,8 @@ class ArcheryArcadeGame {
 
         this.targets.forEach(t => {
             if (!t.alive) return;
-            t.phase += 0.035 * dt;
-            t.y = t.baseY + Math.sin(t.phase) * 18;
+            t.phase += 0.02 * dt;
+            t.y = t.baseY + Math.sin(t.phase) * 8;
             t.spawnAnim = Math.min(1, t.spawnAnim + 0.09 * dt);
         });
 

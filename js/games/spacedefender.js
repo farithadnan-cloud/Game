@@ -14,8 +14,8 @@ class SpaceDefenderGame {
 
         this.score = 0;
         this.coins = 0;
-        this.lives = 5;
-        this.targetScore = 500;
+        this.lives = 7;
+        this.targetScore = 400;
         this.combo = 1;
 
         this.aim = { x: 230, y: 240 };
@@ -50,7 +50,7 @@ class SpaceDefenderGame {
         this.isRunning = true;
         this.score = 0;
         this.coins = 0;
-        this.lives = 5;
+        this.lives = 7;
         this.combo = 1;
         this.meteors = [];
         this.lasers = [];
