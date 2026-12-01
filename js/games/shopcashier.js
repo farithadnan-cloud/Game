@@ -1,6 +1,7 @@
 // ============================================================================
-// Kedai Runcit Pintar (Game Membeli & Mengira Wang Ringgit Malaysia - 2D HD)
-// Khas untuk Murid Darjah 3: Belajar membeli barang, mengira jumlah & baki wang
+// Kedai Runcit Pintar (Pelajar Membeli Barang Menggunakan Duit Dompet - 2D HD)
+// Khas untuk Darjah 3: Pelajar ada duit, pekedai beri barang rawak, bayar
+// jumlah yang betul menggunakan duit yang ada untuk mendapatkan markah!
 // ============================================================================
 
 class ShopCashierGame {
@@ -18,18 +19,23 @@ class ShopCashierGame {
         this.round = 1;
         this.totalRounds = 5;
 
+        // Dompet Pelajar (Duit yang ada pada pelajar)
+        this.wallet = 50;
         this.trayAmount = 0;
         this.trayNotes = [];
-        this.customerBounce = 0;
+        this.shopBounce = 0;
         this.particles = [];
         this.popTexts = [];
         this.shakeTimer = 0;
 
+        // Senarai Barang Kedai
         this.itemsCatalog = [
             { name: 'Pensel', icon: '✏️', price: 1 },
             { name: 'Pemadam', icon: '🧽', price: 1 },
+            { name: 'Gula-gula', icon: '🍬', price: 1 },
             { name: 'Jus Oren', icon: '🧃', price: 2 },
             { name: 'Roti', icon: '🥐', price: 2 },
+            { name: 'Susu Kotak', icon: '🥛', price: 2 },
             { name: 'Buku Tulis', icon: '📒', price: 3 },
             { name: 'Epal Merah', icon: '🍎', price: 3 },
             { name: 'Kek Coklat', icon: '🍰', price: 4 },
@@ -38,16 +44,8 @@ class ShopCashierGame {
             { name: 'Beg Sekolah', icon: '🎒', price: 10 }
         ];
 
-        this.customers = [
-            { name: 'Adik Ali', avatar: '👦🏽' },
-            { name: 'Adik Siti', avatar: '👧🏻' },
-            { name: 'Adik Mei', avatar: '👧🏻' },
-            { name: 'Adik Raju', avatar: '👦🏾' },
-            { name: 'Cikgu Ani', avatar: '👩🏻‍🏫' }
-        ];
-
-        this.currentTask = null;
-        this.currentCustomer = null;
+        this.currentItems = [];
+        this.targetPrice = 0;
     }
 
     start() {
@@ -56,6 +54,7 @@ class ShopCashierGame {
         this.coins = 0;
         this.lives = 7;
         this.round = 1;
+        this.wallet = 50; // Pelajar mula dengan RM50 dalam dompet
         this.trayAmount = 0;
         this.trayNotes = [];
         this.particles = [];
@@ -65,7 +64,7 @@ class ShopCashierGame {
         this.renderShell();
         this.initCanvas();
         this.bindEvents();
-        this.nextCustomer();
+        this.nextShoppingRound();
 
         if (this.animId) cancelAnimationFrame(this.animId);
         this.lastTime = performance.now();
@@ -81,14 +80,17 @@ class ShopCashierGame {
                 <!-- HUD -->
                 <div class="fps-hud" style="background: linear-gradient(135deg, #e17055, #d63031);">
                     <div class="hud-item hearts-box" id="shop-hearts">❤️❤️❤️❤️❤️❤️❤️</div>
-                    <div class="hud-item score-box">🏪 Pusingan: <span id="shop-round">1</span> / 5</div>
-                    <div class="hud-item coins-box">🪙 <span id="shop-coins">0</span></div>
+                    <div class="hud-item score-box">🏆 Skor: <span id="shop-score">0</span></div>
+                    <div class="hud-item coins-box">🏪 <span id="shop-round">1</span>/5</div>
                 </div>
 
-                <!-- ARAHAN MEMBELI -->
+                <!-- DOMPET PELAJAR & ARAHAN -->
                 <div class="fps-question-banner" id="shop-q-banner" style="background: linear-gradient(135deg, #00b894, #00cec9); border-color: #ffeaa7; flex-direction: column; gap: 4px;">
-                    <div style="font-size: 0.85rem; color: #ffeaa7; font-weight: 800;" id="shop-mode-tag">🛒 JOM BELI DI KEDAI!</div>
-                    <div id="shop-q-text" style="font-size: 1.15rem; font-weight: 900;">Mengira harga barang...</div>
+                    <div style="display: flex; justify-content: space-between; width: 100%; align-items: center; font-size: 0.9rem; color: #ffeaa7; font-weight: 900;">
+                        <span>🛒 KIRA & BAYAR BARANG INI</span>
+                        <span id="shop-wallet-badge" style="background: #2d3436; color: #ffeaa7; padding: 3px 10px; border-radius: 14px;">👛 Dompet Anda: RM50</span>
+                    </div>
+                    <div id="shop-q-text" style="font-size: 1.05rem; font-weight: 800; color: #ffffff;">Mengambil barang rawak...</div>
                 </div>
 
                 <!-- CANVAS KEDAI 2D HD -->
@@ -96,11 +98,11 @@ class ShopCashierGame {
                     <canvas id="shopCanvas" width="460" height="440" style="width:100%;max-width:460px;height:auto;"></canvas>
                 </div>
 
-                <!-- WANG KERTAS MALAYSIA (RINGGIT MALAYSIA) -->
+                <!-- DOMPET DUIT PELAJAR -->
                 <div style="background: #ffffff; border-radius: 18px; padding: 12px; margin-top: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 2px solid #dfe6e9;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                        <span style="font-weight: 800; color: #2d3436; font-size: 0.95rem;">💵 Tekan Duit untuk Masuk ke Dulang:</span>
-                        <span id="shop-tray-badge" style="background: #ffeaa7; color: #b7791f; padding: 4px 12px; border-radius: 20px; font-weight: 900; font-size: 1rem;">Dulang: RM0</span>
+                        <span style="font-weight: 800; color: #2d3436; font-size: 0.95rem;">👛 Duit Dalam Dompet Anda:</span>
+                        <span id="shop-tray-badge" style="background: #ffeaa7; color: #b7791f; padding: 4px 12px; border-radius: 20px; font-weight: 900; font-size: 1rem;">Bayaran: RM0</span>
                     </div>
 
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;">
@@ -117,10 +119,10 @@ class ShopCashierGame {
 
                     <div style="display: flex; gap: 8px;">
                         <button class="btn-play-mode" id="btn-shop-clear" style="flex: 1; background: #636e72; color: white; border: none; border-radius: 12px; padding: 12px; font-size: 1rem; font-weight: 800; cursor: pointer;">
-                            🔄 Kosongkan
+                            🔄 Pulang ke Dompet
                         </button>
-                        <button class="btn-play-mode" id="btn-shop-pay" style="flex: 2; background: linear-gradient(135deg, #f39c12, #e67e22); color: white; border: none; border-radius: 12px; padding: 12px; font-size: 1.1rem; font-weight: 900; cursor: pointer;">
-                            ✅ BAYAR / SERAH WANG!
+                        <button class="btn-play-mode" id="btn-shop-pay" style="flex: 1.6; background: linear-gradient(135deg, #f39c12, #e67e22); color: white; border: none; border-radius: 12px; padding: 12px; font-size: 1.1rem; font-weight: 900; cursor: pointer;">
+                            ✅ BAYAR SEKARANG!
                         </button>
                     </div>
                 </div>
@@ -137,106 +139,108 @@ class ShopCashierGame {
     }
 
     bindEvents() {
-        document.getElementById('btn-rm-1').onclick = () => this.addNote(1, '#3498db');
-        document.getElementById('btn-rm-5').onclick = () => this.addNote(5, '#2ecc71');
-        document.getElementById('btn-rm-10').onclick = () => this.addNote(10, '#e74c3c');
-        document.getElementById('btn-shop-clear').onclick = () => {
-            sounds.playClick();
-            this.trayAmount = 0;
-            this.trayNotes = [];
-            this.updateTrayUI();
-        };
+        document.getElementById('btn-rm-1').onclick = () => this.useWalletNote(1, '#3498db');
+        document.getElementById('btn-rm-5').onclick = () => this.useWalletNote(5, '#2ecc71');
+        document.getElementById('btn-rm-10').onclick = () => this.useWalletNote(10, '#e74c3c');
+        document.getElementById('btn-shop-clear').onclick = () => this.returnTrayToWallet();
         document.getElementById('btn-shop-pay').onclick = () => this.submitPayment();
     }
 
-    addNote(val, color) {
+    useWalletNote(val, color) {
         if (!this.isRunning) return;
-        if (this.trayAmount + val > 30) {
+        if (this.wallet < val) {
             sounds.playWrong();
+            this.popTexts.push({ x: 230, y: 200, text: 'DUIT DOMPET TAK CUKUP!', color: '#ff4757', life: 1 });
             return;
         }
         sounds.playCoin();
+        this.wallet -= val;
         this.trayAmount += val;
         this.trayNotes.push({ val, color, pop: 0 });
-        this.updateTrayUI();
+        this.updateMoneyUI();
     }
 
-    updateTrayUI() {
-        const b = document.getElementById('shop-tray-badge');
-        if (b) b.textContent = `Dulang: RM${this.trayAmount}`;
-    }
-
-    nextCustomer() {
+    returnTrayToWallet() {
+        sounds.playClick();
+        this.wallet += this.trayAmount;
         this.trayAmount = 0;
         this.trayNotes = [];
-        this.updateTrayUI();
-        this.customerBounce = 1;
+        this.updateMoneyUI();
+    }
 
-        this.currentCustomer = this.customers[(this.round - 1) % this.customers.length];
+    updateMoneyUI() {
+        const trayEl = document.getElementById('shop-tray-badge');
+        const walletEl = document.getElementById('shop-wallet-badge');
+        if (trayEl) trayEl.textContent = `Bayaran: RM${this.trayAmount}`;
+        if (walletEl) walletEl.textContent = `👛 Dompet Anda: RM${this.wallet}`;
+    }
 
-        // Selang-seli antara Mod Beli Barang (Jumlah) dan Mod Kira Baki
-        const isChangeMode = this.round % 2 === 0;
+    nextShoppingRound() {
+        this.trayAmount = 0;
+        this.trayNotes = [];
+        this.shopBounce = 1;
 
-        if (!isChangeMode) {
-            // Beli 2 barang mudah & bayar jumlah tepat
-            const item1 = this.itemsCatalog[Math.floor(Math.random() * 6)];
-            const item2 = this.itemsCatalog[Math.floor(Math.random() * 6)];
-            const target = item1.price + item2.price;
+        // Pastikan dompet sentiasa cukup untuk membeli barang
+        if (this.wallet < 12) {
+            this.wallet += 20;
+        }
+        this.updateMoneyUI();
 
-            this.currentTask = {
-                type: 'buy',
-                items: [item1, item2],
-                paidNote: null,
-                target,
-                q: `Beli ${item1.icon} ${item1.name} (RM${item1.price}) + ${item2.icon} ${item2.name} (RM${item2.price}). Masukkan bayaran tepat!`
-            };
-            document.getElementById('shop-mode-tag').textContent = '🛒 MOD MEMBELI: KIRA JUMLAH HARGA';
-        } else {
-            // Kira Baki Wang (bayar guna RM5 atau RM10)
-            const cheapItems = this.itemsCatalog.filter(it => it.price <= 4);
-            const item = cheapItems[Math.floor(Math.random() * cheapItems.length)];
-            const paidNote = item.price <= 4 && Math.random() > 0.4 ? 5 : 10;
-            const target = paidNote - item.price;
+        // Pilih 2 atau 3 barang secara rawak yang jumlahnya <= duit dompet pelajar
+        const count = this.round >= 3 ? 3 : 2;
+        const pool = this.itemsCatalog.filter(it => it.price <= 6);
+        let picked = [];
+        let total = 0;
 
-            this.currentTask = {
-                type: 'change',
-                items: [item],
-                paidNote,
-                target,
-                q: `Harga ${item.icon} ${item.name} ialah RM${item.price}. Bayar guna RM${paidNote}. Berapa baki wang?`
-            };
-            document.getElementById('shop-mode-tag').textContent = '🪙 MOD KIRA BAKI: PULANGKAN BAKI BETUL';
+        for (let attempt = 0; attempt < 15; attempt++) {
+            const shuffled = [...pool].sort(() => Math.random() - 0.5);
+            const candidate = shuffled.slice(0, count);
+            const sum = candidate.reduce((acc, it) => acc + it.price, 0);
+            if (sum <= this.wallet) {
+                picked = candidate;
+                total = sum;
+                break;
+            }
         }
 
-        document.getElementById('shop-q-text').textContent = this.currentTask.q;
+        if (picked.length === 0) {
+            picked = [this.itemsCatalog[0], this.itemsCatalog[3]];
+            total = 3;
+        }
+
+        this.currentItems = picked;
+        this.targetPrice = total;
+
+        const desc = picked.map(it => `${it.icon} ${it.name} (RM${it.price})`).join(' + ');
+        document.getElementById('shop-q-text').textContent = `Barang dibeli: ${desc}. Sila bayar jumlah yang tepat!`;
         document.getElementById('shop-round').textContent = this.round;
     }
 
     submitPayment() {
-        if (!this.isRunning || !this.currentTask) return;
+        if (!this.isRunning) return;
 
-        if (this.trayAmount === this.currentTask.target) {
+        if (this.trayAmount === this.targetPrice) {
             sounds.playCorrect();
             this.score += 100;
             this.coins += 10;
-            document.getElementById('shop-coins').textContent = this.coins;
-            this.popTexts.push({ x: 230, y: 180, text: `TEPAT! RM${this.trayAmount} 🎉`, color: '#2ed573', life: 1 });
+            document.getElementById('shop-score').textContent = this.score;
+            this.popTexts.push({ x: 230, y: 170, text: `BETUL! +100 MARKAH 🎉`, color: '#2ed573', life: 1 });
 
             for (let i = 0; i < 24; i++) {
                 const a = Math.random() * Math.PI * 2;
                 const s = 2 + Math.random() * 5;
                 this.particles.push({
-                    x: 230, y: 260,
+                    x: 230, y: 250,
                     vx: Math.cos(a) * s, vy: Math.sin(a) * s,
                     size: 5, color: i % 2 === 0 ? '#2ed573' : '#f1c40f', life: 1
                 });
             }
 
             if (this.round >= this.totalRounds) {
-                setTimeout(() => this.onVictory(), 700);
+                setTimeout(() => this.onVictory(), 750);
             } else {
                 this.round++;
-                setTimeout(() => { if (this.isRunning) this.nextCustomer(); }, 750);
+                setTimeout(() => { if (this.isRunning) this.nextShoppingRound(); }, 800);
             }
         } else {
             sounds.playWrong();
@@ -245,8 +249,14 @@ class ShopCashierGame {
             const hEl = document.getElementById('shop-hearts');
             if (hEl) hEl.textContent = '❤️'.repeat(Math.max(0, this.lives)) + '🖤'.repeat(Math.max(0, 7 - this.lives));
 
-            const hint = this.trayAmount < this.currentTask.target ? 'KURANG LAGI!' : 'TERLEBIH DUIT!';
-            this.popTexts.push({ x: 230, y: 180, text: `${hint} ❌`, color: '#ff4757', life: 1 });
+            const hint = this.trayAmount < this.targetPrice ? 'KURANG DUIT!' : 'TERLEBIH DUIT!';
+            this.popTexts.push({ x: 230, y: 170, text: `${hint} Cuba kira semula ❌`, color: '#ff4757', life: 1 });
+
+            // Pulangkan duit dulang ke dompet supaya pelajar boleh cuba lagi
+            this.wallet += this.trayAmount;
+            this.trayAmount = 0;
+            this.trayNotes = [];
+            this.updateMoneyUI();
 
             if (this.lives <= 0) {
                 setTimeout(() => this.onGameOver(), 500);
@@ -266,7 +276,7 @@ class ShopCashierGame {
 
     update(dt) {
         if (this.shakeTimer > 0) this.shakeTimer = Math.max(0, this.shakeTimer - dt);
-        this.customerBounce = Math.max(0, this.customerBounce - 0.04 * dt);
+        this.shopBounce = Math.max(0, this.shopBounce - 0.04 * dt);
 
         this.trayNotes.forEach(n => {
             n.pop = Math.min(1, n.pop + 0.12 * dt);
@@ -299,14 +309,14 @@ class ShopCashierGame {
             ctx.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
         }
 
-        // Latar Dinding Kedai Ceria
+        // Dinding Kedai Ceria
         const bg = ctx.createLinearGradient(0, 0, 0, ch);
         bg.addColorStop(0, '#fff3cd');
         bg.addColorStop(1, '#ffeaa7');
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, cw, ch);
 
-        // Bumbung Awning Kedai Belang Merah Putih
+        // Awning Kedai Belang Merah Putih
         const stripeW = cw / 8;
         for (let i = 0; i < 8; i++) {
             ctx.fillStyle = i % 2 === 0 ? '#ff4757' : '#ffffff';
@@ -316,63 +326,56 @@ class ShopCashierGame {
             ctx.fill();
         }
 
-        // Pelanggan di belakang kaunter
-        if (this.currentCustomer) {
-            const bounceY = Math.sin(this.customerBounce * Math.PI) * 18;
-            ctx.font = '84px sans-serif';
+        // Pekedai Mesra di Kaunter
+        const bounceY = Math.sin(this.shopBounce * Math.PI) * 14;
+        ctx.font = '78px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🧑🏻‍🍳', cw / 2, 138 - bounceY);
+
+        if (typeof GFX !== 'undefined') {
+            GFX.drawGlossyBox(ctx, cw / 2 - 90, 148, 180, 28, 12, '#0984e3', '#ffffff', 2);
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 14px "Fredoka", sans-serif';
+        ctx.fillText('KEDAI RUNCIT PINTAR', cw / 2, 167);
+
+        // Kaunter Kayu & Dulang Barang Rawak
+        if (typeof GFX !== 'undefined') {
+            GFX.drawGlossyBox(ctx, 16, 188, cw - 32, 236, 18, '#e67e22', '#d35400', 4);
+            GFX.drawGlossyBox(ctx, 26, 198, cw - 52, 112, 14, '#fffdf7', '#f39c12', 2.5);
+        }
+
+        // Lukis Barang Rawak + Tag Harga
+        const count = this.currentItems.length;
+        const slotW = (cw - 64) / Math.max(1, count);
+        this.currentItems.forEach((it, idx) => {
+            const ix = 32 + slotW * idx + slotW / 2;
+            ctx.font = '44px sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(this.currentCustomer.avatar, cw / 2, 145 - bounceY);
+            ctx.fillText(it.icon, ix, 248);
+
+            ctx.fillStyle = '#2d3436';
+            ctx.font = '800 13px "Fredoka", sans-serif';
+            ctx.fillText(it.name, ix, 274);
 
             if (typeof GFX !== 'undefined') {
-                GFX.drawGlossyBox(ctx, cw / 2 - 65, 155, 130, 28, 12, '#0984e3', '#ffffff', 2);
+                GFX.drawGlossyBox(ctx, ix - 32, 280, 64, 24, 8, '#2ecc71', '#ffffff', 1.5);
             }
             ctx.fillStyle = '#ffffff';
-            ctx.font = '800 14px "Fredoka", sans-serif';
-            ctx.fillText(this.currentCustomer.name, cw / 2, 174);
-        }
+            ctx.font = '900 13px "Fredoka", sans-serif';
+            ctx.fillText(`RM${it.price}`, ix, 297);
+        });
 
-        // Meja Kaunter Kayu
-        if (typeof GFX !== 'undefined') {
-            GFX.drawGlossyBox(ctx, 16, 195, cw - 32, 230, 18, '#e67e22', '#d35400', 4);
-            GFX.drawGlossyBox(ctx, 26, 205, cw - 52, 105, 14, '#fffdf7', '#f39c12', 2.5);
-        }
-
-        // Barang yang dibeli di atas kaunter
-        if (this.currentTask) {
-            const items = this.currentTask.items;
-            items.forEach((it, idx) => {
-                const ix = items.length === 1 ? 130 : (130 + idx * 200);
-                ctx.font = '44px sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(it.icon, ix, 255);
-
-                ctx.fillStyle = '#2d3436';
-                ctx.font = '800 14px "Fredoka", sans-serif';
-                ctx.fillText(`${it.name} (RM${it.price})`, ix, 286);
-            });
-
-            if (this.currentTask.type === 'change') {
-                if (typeof GFX !== 'undefined') {
-                    GFX.drawGlossyBox(ctx, 270, 222, 135, 68, 12, '#2ecc71', '#ffffff', 2.5);
-                }
-                ctx.fillStyle = '#ffffff';
-                ctx.font = '800 13px "Fredoka", sans-serif';
-                ctx.fillText('BAYAR GUNA:', 337, 245);
-                ctx.font = '900 22px "Fredoka", sans-serif';
-                ctx.fillText(`RM${this.currentTask.paidNote}`, 337, 273);
-            }
-        }
-
-        // Dulang Wang Anda di bahagian bawah kaunter
+        // Dulang Bayaran Pelajar
         if (typeof GFX !== 'undefined') {
             GFX.drawGlossyBox(ctx, 32, 322, cw - 64, 90, 14, '#2d3436', '#ffeaa7', 3);
         }
         ctx.fillStyle = '#ffeaa7';
         ctx.font = '800 13px "Fredoka", sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText(`DULANG WANG ANDA: RM${this.trayAmount}`, 46, 344);
+        ctx.fillText(`DULANG BAYARAN ANDA: RM${this.trayAmount}`, 46, 344);
 
-        // Lukis kepingan duit dalam dulang
+        // Kepingan Wang dalam Dulang
         this.trayNotes.slice(-6).forEach((n, idx) => {
             const nx = 48 + idx * 60;
             const ny = 356;
@@ -399,7 +402,7 @@ class ShopCashierGame {
             ctx.restore();
         });
         this.popTexts.forEach(pt => {
-            if (typeof GFX !== 'undefined') GFX.drawPopText(ctx, pt.text, pt.x, pt.y, pt.color, pt.life, 24);
+            if (typeof GFX !== 'undefined') GFX.drawPopText(ctx, pt.text, pt.x, pt.y, pt.color, pt.life, 22);
         });
 
         ctx.restore();
@@ -421,15 +424,15 @@ class ShopCashierGame {
             <div class="result-modal">
                 <div class="result-card">
                     <div class="result-trophy">🏪🏆</div>
-                    <h2 class="result-title">USAHAWAN KEDAI CILIK!</h2>
-                    <p class="result-subtitle">Hebat! Anda pandai mengira harga barang dan baki wang di kedai!</p>
+                    <h2 class="result-title">PEMBELI PINTAR!</h2>
+                    <p class="result-subtitle">Hebat! Semua barang berjaya dibeli dengan jumlah bayaran yang tepat!</p>
                     <div class="stats-grid">
                         <div class="stat-box"><span class="stat-num">${this.score}</span><span class="stat-lbl">Skor</span></div>
-                        <div class="stat-box"><span class="stat-num">+${this.coins + 60} 🪙</span><span class="stat-lbl">Syiling</span></div>
+                        <div class="stat-box"><span class="stat-num">RM${this.wallet}</span><span class="stat-lbl">Baki Dompet</span></div>
                         <div class="stat-box"><span class="stat-num">+5 ⭐</span><span class="stat-lbl">Bintang</span></div>
                     </div>
                     <div class="result-actions">
-                        <button class="btn-primary" id="btn-shop-retry">Main Lagi 🏪</button>
+                        <button class="btn-primary" id="btn-shop-retry">Beli Lagi 🏪</button>
                         <button class="btn-secondary" id="btn-shop-menu">Menu Utama 🏠</button>
                     </div>
                 </div>
@@ -451,7 +454,7 @@ class ShopCashierGame {
                 <div class="result-card">
                     <div class="result-trophy">🏪💸</div>
                     <h2 class="result-title">CUBA LAGI!</h2>
-                    <p class="result-subtitle">Kira harga atau baki dengan teliti menggunakan wang kertas RM1, RM5 dan RM10.</p>
+                    <p class="result-subtitle">Kira jumlah harga setiap barang dahulu sebelum menekan butang bayar.</p>
                     <div class="stats-grid">
                         <div class="stat-box"><span class="stat-num">${this.score}</span><span class="stat-lbl">Skor</span></div>
                         <div class="stat-box"><span class="stat-num">+${this.coins} 🪙</span><span class="stat-lbl">Syiling</span></div>
