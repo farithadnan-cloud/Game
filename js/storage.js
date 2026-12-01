@@ -16,6 +16,7 @@ const defaultPlayer = {
         spacedefender: 0,
         archery: 0,
         brickbreaker: 0,
+        shopcashier: 0,
         robloxobby: 0,
         mathrace: 0,
         platformer: 0,
