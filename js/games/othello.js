@@ -16,6 +16,7 @@ class OthelloGame {
         this.vsAI = true;
         this.aiTimeout = null;
         this.hintCell = null;
+        this.lastMove = null;
 
         this.movesCount = 0;
         this.secondsElapsed = 0;
@@ -44,6 +45,7 @@ class OthelloGame {
         this.board[4][4] = 2;
         this.turn = 1;
         this.hintCell = null;
+        this.lastMove = null;
         this.movesCount = 0;
         this.secondsElapsed = 0;
         this.history = [];
@@ -114,7 +116,7 @@ class OthelloGame {
                         </div>
 
                         <div class="board-btn-grid">
-                            <button id="oth-mode-btn" class="board-btn">🤖 Tukar Mod</button>
+                            <button id="oth-mode-btn" class="board-btn">🤖 Lawan Robot</button>
                             <button id="oth-reset-btn" class="board-btn">🔄 Mula Semula</button>
                             <button id="oth-undo-btn" class="board-btn">↩️ Buat Asal</button>
                             <button id="oth-hint-btn" class="board-btn">💡 Petunjuk</button>
@@ -139,6 +141,7 @@ class OthelloGame {
         document.getElementById('oth-mode-btn').onclick = () => {
             sounds.playClick();
             this.vsAI = !this.vsAI;
+            document.getElementById('oth-mode-btn').textContent = this.vsAI ? '🤖 Lawan Robot' : '👥 2 Pemain';
             document.getElementById('oth-p2-label').textContent = this.vsAI ? '⚪ Robot Putih' : '⚪ Pemain Putih';
             document.getElementById('oth-mode-short').textContent = this.vsAI ? '🤖 AI' : '👥 2P';
             this.resetGame();
@@ -249,6 +252,7 @@ class OthelloGame {
 
         this.saveSnapshot();
         this.hintCell = null;
+        this.lastMove = { r, c };
         this.board[r][c] = this.turn;
         flips.forEach(f => { this.board[f.r][f.c] = this.turn; });
         this.movesCount++;
@@ -277,7 +281,7 @@ class OthelloGame {
         this.draw();
 
         if (this.vsAI && this.turn === 2) {
-            this.aiTimeout = setTimeout(() => this.runAITurn(), 500);
+            this.aiTimeout = setTimeout(() => this.runAITurn(), 850);
         }
     }
 
@@ -402,6 +406,15 @@ class OthelloGame {
                 ctx.beginPath();
                 ctx.ellipse(cx - 5, cy - 7, rad * 0.45, rad * 0.24, -0.4, 0, Math.PI * 2);
                 ctx.fill();
+
+                // Highlight last played disc so player sees opponent's move clearly
+                if (this.lastMove && this.lastMove.r === r && this.lastMove.c === c) {
+                    ctx.strokeStyle = '#38bdf8';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, rad + 3, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
             }
         }
     }
