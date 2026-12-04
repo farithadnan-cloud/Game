@@ -189,7 +189,7 @@ class RobloxObbyGame {
                 </div>
 
                 <!-- 1ST PERSON CANVAS WRAPPER -->
-                <div style="position: relative; width: 100%; background: #000; border-left: 3px solid #23272a; border-right: 3px solid #23272a;">
+                <div class="canvas-viewport roblox-viewport" style="position: relative; width: 100%; background: #000; border-left: 3px solid #23272a; border-right: 3px solid #23272a; margin-bottom: 0; border-radius: 0;">
                     <canvas id="roblox-canvas" style="display: block; width: 100%; height: auto; aspect-ratio: 480 / 540; cursor: pointer;"></canvas>
 
                     <!-- Crosshair in center screen -->

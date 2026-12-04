@@ -134,10 +134,15 @@ class AppController {
         const gameScreen = document.getElementById('screen-game-play');
 
         if (screenName === 'menu') {
+            document.body.classList.remove('in-game-mode');
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
             if (menuScreen) menuScreen.classList.remove('hidden');
             if (gameScreen) gameScreen.classList.add('hidden');
             this.updateProfileUI();
         } else if (screenName === 'game') {
+            document.body.classList.add('in-game-mode');
             if (menuScreen) menuScreen.classList.add('hidden');
             if (gameScreen) gameScreen.classList.remove('hidden');
         }
@@ -183,6 +188,30 @@ class AppController {
                 sounds.playClick();
                 this.showScreen('menu');
             };
+        }
+
+        // Fullscreen toggle button
+        const fsBtn = document.getElementById('btn-toggle-fullscreen');
+        if (fsBtn) {
+            const updateFsLabel = () => {
+                const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+                fsBtn.textContent = isFs ? '🗗 Keluar Skrin Penuh' : '⛶ Skrin Penuh';
+            };
+
+            fsBtn.onclick = () => {
+                sounds.playClick();
+                const el = document.documentElement;
+                if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+                    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+                } else {
+                    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+                    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+                }
+            };
+
+            document.addEventListener('fullscreenchange', updateFsLabel);
+            document.addEventListener('webkitfullscreenchange', updateFsLabel);
         }
 
         // Sound Toggle
