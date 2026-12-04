@@ -96,6 +96,12 @@ class AppController {
             case 'shopcashier':
                 shopCashierGame.start();
                 break;
+            case 'damhaji':
+                damHajiGame.start();
+                break;
+            case 'othello':
+                othelloGame.start();
+                break;
             case 'robloxobby':
                 robloxObbyGame.start();
                 break;
@@ -313,6 +319,8 @@ class AppController {
             { title: 'Pemanah Pintar', icon: '🏹', desc: 'Memanah tepat ke papan sasaran jawapan yang betul' },
             { title: 'Pemecah Bata Pintar', icon: '🧱', desc: 'Melantunkan bola dan memecahkan semua bata jawapan betul' },
             { title: 'Usahawan Kedai Cilik', icon: '🏪', desc: 'Membeli barang dan mengira bayaran serta baki Ringgit Malaysia di kedai' },
+            { title: 'Jaguh Dam Haji', icon: '👑', desc: 'Menewaskan lawan dalam permainan papan Dam Haji' },
+            { title: 'Master Othello Cilik', icon: '⚫', desc: 'Menguasai papan Othello dengan mengumpul lebih banyak buah' },
             { title: 'Juara Lumba Matematik', icon: '🏎️', desc: 'Menewaskan bot lumba dalam Math Racing' },
             { title: 'Bintang Pelari Cilik', icon: '🦘', desc: 'Berjaya menamatkan larian halangan dan melompat kotak jawapan' },
             { title: 'Raja Pecah Belon', icon: '🎈', desc: 'Mencapai skor tinggi dalam arked pecah belon pintar' },
